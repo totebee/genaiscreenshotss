@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenAIScreenShots — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div id="optionsApp">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-mark">📸</span>
+        <div>
+          <div class="logo-name">GenAI<strong>ScreenShots</strong></div>
+          <div class="logo-ver">Settings</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="general">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          General
+        </button>
+        <button class="nav-item" data-section="capture">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          Capture
+        </button>
+        <button class="nav-item" data-section="recording">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="4" fill="currentColor"/>
+          </svg>
+          Recording
+        </button>
+        <button class="nav-item" data-section="shortcuts">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h12"/>
+          </svg>
+          Shortcuts
+        </button>
+        <button class="nav-item" data-section="premium">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          Premium
+        </button>
+        <button class="nav-item" data-section="about">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          About
+        </button>
+      </nav>
+    </aside>
+
+    <main class="content">
+
+      <!-- ── General ──────────────────────────────────────────────────────── -->
+      <section class="opt-section active" id="sec-general">
+        <h2 class="sec-title">General Settings</h2>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Filename Template</div>
+          <div class="opt-card-desc">Customize how captured files are named. Use variables: <code>{date}</code> <code>{time}</code> <code>{timestamp}</code></div>
+          <input type="text" id="filenameTemplate" class="opt-input" value="GenAI_{date}_{time}">
+          <div class="opt-examples">
+            Examples:
+            <span class="example-tag" data-template="GenAI_{date}_{time}">GenAI_{date}_{time}</span>
+            <span class="example-tag" data-template="screenshot_{timestamp}">screenshot_{timestamp}</span>
+            <span class="example-tag" data-template="{date}_capture">date_capture</span>
+          </div>
+        </div>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Download Folder</div>
+          <div class="opt-card-desc">Files save to <code>GenAIScreenShots/</code> subfolder in your default downloads folder.</div>
+          <div class="opt-info-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            Downloads/GenAIScreenShots/
+          </div>
+        </div>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Notifications</div>
+          <div class="toggle-row">
+            <label class="toggle-label">Show success notifications</label>
+            <div class="opt-toggle-wrap">
+              <input type="checkbox" id="showNotifications" class="opt-toggle" checked>
+              <div class="opt-toggle-track"><div class="opt-toggle-thumb"></div></div>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle-label">Auto-download after capture</label>
+            <div class="opt-toggle-wrap">
+              <input type="checkbox" id="autoDownload" class="opt-toggle" checked>
+              <div class="opt-toggle-track"><div class="opt-toggle-thumb"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="save-btn" id="saveGeneralBtn">Save General Settings</button>
+      </section>
+
+      <!-- ── Capture ──────────────────────────────────────────────────────── -->
+      <section class="opt-section" id="sec-capture">
+        <h2 class="sec-title">Capture Settings</h2>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Image Format</div>
+          <div class="opt-radio-group">
+            <label class="opt-radio"><input type="radio" name="captureFormat" value="png" checked> <span>PNG</span> <span class="opt-radio-hint">Best quality, lossless</span></label>
+            <label class="opt-radio"><input type="radio" name="captureFormat" value="jpg"> <span>JPG</span> <span class="opt-radio-hint">Smaller files</span></label>
+            <label class="opt-radio"><input type="radio" name="captureFormat" value="webp"> <span>WEBP</span> <span class="opt-radio-hint">Modern format, best compression</span></label>
+          </div>
+        </div>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Image Quality</div>
+          <div class="range-row">
+            <span class="range-label">Quality</span>
+            <input type="range" id="captureQuality" min="50" max="100" value="95" class="opt-range">
+            <span id="captureQualityVal" class="range-val">95%</span>
+          </div>
+        </div>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Full Page Capture</div>
+          <div class="toggle-row">
+            <label class="toggle-label">Scroll delay (ms)</label>
+            <input type="number" id="scrollDelay" class="opt-input-sm" value="200" min="50" max="1000">
+          </div>
+          <div class="opt-card-desc">Increase if full-page capture is missing parts (slow-loading pages).</div>
+        </div>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Capture Delay</div>
+          <div class="opt-radio-group horizontal">
+            <label class="opt-radio"><input type="radio" name="captureDelay" value="0" checked> None</label>
+            <label class="opt-radio"><input type="radio" name="captureDelay" value="2"> 2s</label>
+            <label class="opt-radio"><input type="radio" name="captureDelay" value="5"> 5s</label>
+            <label class="opt-radio"><input type="radio" name="captureDelay" value="10"> 10s</label>
+          </div>
+          <div class="opt-card-desc">Useful for capturing hover states or dropdowns.</div>
+        </div>
+
+        <button class="save-btn" id="saveCaptureBtn">Save Capture Settings</button>
+      </section>
+
+      <!-- ── Recording ────────────────────────────────────────────────────── -->
+      <section class="opt-section" id="sec-recording">
+        <h2 class="sec-title">Recording Settings</h2>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Default Quality</div>
+          <div class="opt-radio-group">
+            <label class="opt-radio"><input type="radio" name="recordingQuality" value="low"> <span>Low (360p)</span> <span class="opt-radio-hint">~2 Mbps, small files</span></label>
+            <label class="opt-radio"><input type="radio" name="recordingQuality" value="medium"> <span>Medium (720p)</span> <span class="opt-radio-hint">~4 Mbps, balanced</span></label>
+            <label class="opt-radio"><input type="radio" name="recordingQuality" value="high" checked> <span>High (1080p)</span> <span class="opt-radio-hint">~8 Mbps, best quality</span></label>
+          </div>
+        </div>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Frame Rate</div>
+          <div class="opt-radio-group horizontal">
+            <label class="opt-radio"><input type="radio" name="fps" value="24"> 24 fps</label>
+            <label class="opt-radio"><input type="radio" name="fps" value="30" checked> 30 fps</label>
+            <label class="opt-radio"><input type="radio" name="fps" value="60"> 60 fps</label>
+          </div>
+        </div>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Audio Defaults</div>
+          <div class="toggle-row">
+            <label class="toggle-label">Include tab audio by default</label>
+            <div class="opt-toggle-wrap">
+              <input type="checkbox" id="includeTabAudio" class="opt-toggle" checked>
+              <div class="opt-toggle-track"><div class="opt-toggle-thumb"></div></div>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle-label">Include microphone by default</label>
+            <div class="opt-toggle-wrap">
+              <input type="checkbox" id="includeMicAudio" class="opt-toggle">
+              <div class="opt-toggle-track"><div class="opt-toggle-thumb"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="opt-card">
+          <div class="opt-card-title">Output Format</div>
+          <div class="opt-radio-group horizontal">
+            <label class="opt-radio"><input type="radio" name="recFormat" value="webm" checked> WebM (native)</label>
+            <label class="opt-radio"><input type="radio" name="recFormat" value="mp4"> MP4 (post-convert)</label>
+          </div>
+          <div class="opt-card-desc">WebM is natively supported. MP4 requires post-processing.</div>
+        </div>
+
+        <button class="save-btn" id="saveRecordingBtn">Save Recording Settings</button>
+      </section>
+
+      <!-- ── Shortcuts ─────────────────────────────────────────────────────── -->
+      <section class="opt-section" id="sec-shortcuts">
+        <h2 class="sec-title">Keyboard Shortcuts</h2>
+        <div class="opt-card-desc" style="margin-bottom:16px">
+          These shortcuts are configured via Chrome's extension commands. Click "Customize shortcuts" to change them.
+        </div>
+
+        <div class="opt-card">
+          <table class="shortcuts-table">
+            <tr>
+              <td class="sc-action">Capture Full Page</td>
+              <td><kbd>Ctrl+Shift+S</kbd></td>
+            </tr>
+            <tr>
+              <td class="sc-action">Capture Visible Area</td>
+              <td><kbd>Ctrl+Shift+V</kbd></td>
+            </tr>
+            <tr>
+              <td class="sc-action">Capture Region</td>
+              <td><kbd>Ctrl+Shift+R</kbd></td>
+            </tr>
+            <tr>
+              <td class="sc-action">Start/Stop Recording</td>
+              <td><kbd>Ctrl+Shift+X</kbd></td>
+            </tr>
+          </table>
+        </div>
+
+        <button class="sec-btn" id="openShortcutsPageBtn">Customize Shortcuts in Chrome →</button>
+
+        <div class="opt-card" style="margin-top:16px">
+          <div class="opt-card-title">Annotation Editor Shortcuts</div>
+          <table class="shortcuts-table">
+            <tr><td>Select</td><td><kbd>V</kbd></td></tr>
+            <tr><td>Pencil</td><td><kbd>P</kbd></td></tr>
+            <tr><td>Line</td><td><kbd>L</kbd></td></tr>
+            <tr><td>Rectangle</td><td><kbd>R</kbd></td></tr>
+            <tr><td>Circle</td><td><kbd>C</kbd></td></tr>
+            <tr><td>Arrow</td><td><kbd>A</kbd></td></tr>
+            <tr><td>Text</td><td><kbd>T</kbd></td></tr>
+            <tr><td>Highlight</td><td><kbd>H</kbd></td></tr>
+            <tr><td>Blur/Redact</td><td><kbd>B</kbd></td></tr>
+            <tr><td>Crop</td><td><kbd>X</kbd></td></tr>
+            <tr><td>Undo</td><td><kbd>Ctrl+Z</kbd></td></tr>
+            <tr><td>Redo</td><td><kbd>Ctrl+Y</kbd></td></tr>
+            <tr><td>Save PNG</td><td><kbd>Ctrl+S</kbd></td></tr>
+            <tr><td>Zoom In</td><td><kbd>Ctrl++</kbd></td></tr>
+            <tr><td>Zoom Out</td><td><kbd>Ctrl+-</kbd></td></tr>
+            <tr><td>Fit to screen</td><td><kbd>Ctrl+0</kbd></td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── Premium ───────────────────────────────────────────────────────── -->
+      <section class="opt-section" id="sec-premium">
+        <h2 class="sec-title">Premium</h2>
+
+        <div class="premium-hero">
+          <div class="premium-star">⭐</div>
+          <h3>GenAIScreenShots Pro</h3>
+          <p>$5 / month — Cancel anytime</p>
+          <div id="premiumStatusMsg" class="premium-status-free">Free Plan</div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item free">
+            <span class="feature-check">✅</span>
+            <div>
+              <strong>Visible area screenshot</strong>
+              <p>Capture current viewport instantly</p>
+            </div>
+          </div>
+          <div class="feature-item free">
+            <span class="feature-check">✅</span>
+            <div>
+              <strong>Scrolling capture</strong>
+              <p>Auto-scroll page & stitch</p>
+            </div>
+          </div>
+          <div class="feature-item free">
+            <span class="feature-check">✅</span>
+            <div>
+              <strong>Tab recording (basic)</strong>
+              <p>Record current tab as WebM</p>
+            </div>
+          </div>
+          <div class="feature-item free">
+            <span class="feature-check">✅</span>
+            <div>
+              <strong>History (20 captures)</strong>
+              <p>View and re-download</p>
+            </div>
+          </div>
+          <div class="feature-item pro">
+            <span class="feature-check">⭐</span>
+            <div>
+              <strong>Full-page stitched capture</strong>
+              <p>Pixel-perfect full-page PNG</p>
+            </div>
+          </div>
+          <div class="feature-item pro">
+            <span class="feature-check">⭐</span>
+            <div>
+              <strong>Region / area select</strong>
+              <p>Drag to select exact area</p>
+            </div>
+          </div>
+          <div class="feature-item pro">
+            <span class="feature-check">⭐</span>
+            <div>
+              <strong>Desktop & window recording</strong>
+              <p>Record entire screen or window</p>
+            </div>
+          </div>
+          <div class="feature-item pro">
+            <span class="feature-check">⭐</span>
+            <div>
+              <strong>Fabric.js annotation editor</strong>
+              <p>Draw, text, arrows, highlight, blur</p>
+            </div>
+          </div>
+          <div class="feature-item pro">
+            <span class="feature-check">⭐</span>
+            <div>
+              <strong>PDF export</strong>
+              <p>Export captures to PDF</p>
+            </div>
+          </div>
+          <div class="feature-item pro">
+            <span class="feature-check">⭐</span>
+            <div>
+              <strong>Scheduled captures</strong>
+              <p>Once, recurring, daily</p>
+            </div>
+          </div>
+          <div class="feature-item pro">
+            <span class="feature-check">⭐</span>
+            <div>
+              <strong>Custom filename templates</strong>
+              <p>Full variable system</p>
+            </div>
+          </div>
+          <div class="feature-item pro">
+            <span class="feature-check">⭐</span>
+            <div>
+              <strong>Unlimited history</strong>
+              <p>Keep all captures</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="premium-actions">
+          <button class="upgrade-big-btn" id="optUpgradeBtn">Upgrade for $5/month</button>
+          <button class="sec-btn" id="restoreBtn">Restore Purchase</button>
+        </div>
+      </section>
+
+      <!-- ── About ─────────────────────────────────────────────────────────── -->
+      <section class="opt-section" id="sec-about">
+        <h2 class="sec-title">About</h2>
+        <div class="about-card">
+          <div class="about-logo">📸</div>
+          <div class="about-name">GenAI<strong>ScreenShots</strong></div>
+          <div class="about-ver">Version 1.0.0</div>
+          <div class="about-desc">
+            The most comprehensive screenshot & recording extension for Chrome. Combines the best features of GoFullPage, Awesome Screenshot, and Visualping.
+          </div>
+          <div class="about-tech">
+            <strong>Built with:</strong> Manifest V3 • Fabric.js • jsPDF • MediaRecorder API • chrome.tabCapture • chrome.alarms • ExtensionPay
+          </div>
+          <div class="about-links">
+            <a href="https://extensionpay.com/extension/screenshots" target="_blank" class="about-link">Manage Subscription</a>
+            <a href="mailto:support@genai-screenshots.com" class="about-link">Support</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="optToast" class="opt-toast" style="display:none"></div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+/* ============================================================
+   GenAIScreenShots — Editor Styles
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0c18;
+  --bg-panel: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.08);
+  --border-active: rgba(110,231,247,0.4);
+  --accent: #6ee7f7;
+  --accent-violet: #a78bfa;
+  --text: #f0f4ff;
+  --text-2: #8b9cc8;
+  --text-muted: rgba(139,156,200,0.5);
+  --tool-active-bg: rgba(110,231,247,0.12);
+  --tool-active-border: rgba(110,231,247,0.3);
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.editor-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(10,12,24,0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  min-height: 54px;
+}
+
+.editor-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 160px;
+}
+
+.editor-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.tool-btn {
+  width: 30px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 14px;
+  padding: 0;
+  font-family: inherit;
+}
+
+.tool-btn:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.tool-btn.active, .tool-btn:active {
+  background: var(--tool-active-bg);
+  border-color: var(--tool-active-border);
+  color: var(--accent);
+}
+
+.tool-separator {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.color-picker-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.color-preview, .color-fill-preview {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: #ff3b5c;
+  cursor: pointer;
+}
+
+.color-fill-preview { background: transparent; border-style: dashed; }
+
+.color-picker-wrap input[type="color"] {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.fill-toggle {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.fill-toggle input { accent-color: var(--accent); }
+
+.tool-select {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 11px;
+  padding: 3px 5px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  height: 28px;
+}
+
+.zoom-display {
+  font-size: 11px;
+  color: var(--text-2);
+  min-width: 38px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ed-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.ed-btn.secondary {
+  background: var(--bg-panel);
+  color: var(--text-2);
+}
+
+.ed-btn.secondary:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.ed-btn.primary {
+  background: linear-gradient(135deg, rgba(110,231,247,0.15), rgba(167,139,250,0.15));
+  border-color: rgba(110,231,247,0.3);
+  color: var(--accent);
+}
+
+.ed-btn.primary:hover {
+  background: linear-gradient(135deg, rgba(110,231,247,0.25), rgba(167,139,250,0.25));
+  box-shadow: 0 0 16px rgba(110,231,247,0.1);
+}
+
+.save-dropdown { position: relative; display: flex; }
+
+.dropdown-toggle {
+  width: 26px;
+  padding: 0;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  font-size: 10px;
+}
+
+.save-dropdown .ed-btn.primary {
+  border-radius: 8px 0 0 8px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: rgba(10,12,24,0.98);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  min-width: 150px;
+}
+
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.dropdown-menu button:hover { background: rgba(110,231,247,0.08); }
+
+/* ── Canvas Area ─────────────────────────────────────────── */
+.editor-main {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: #060810;
+  background-image: 
+    radial-gradient(circle at 25px 25px, rgba(255,255,255,0.015) 2px, transparent 0),
+    radial-gradient(circle at 75px 75px, rgba(255,255,255,0.015) 2px, transparent 0);
+  background-size: 100px 100px;
+}
+
+.canvas-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 20px;
+}
+
+#editorCanvas {
+  box-shadow: 0 8px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+  display: block;
+}
+
+/* ── Stamp Picker ─────────────────────────────────────────── */
+.stamp-picker {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10,12,24,0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  z-index: 20;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.stamp-grid span {
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  transition: all 0.15s;
+}
+
+.stamp-grid span:hover {
+  background: rgba(110,231,247,0.1);
+  border-color: var(--border-active);
+  transform: scale(1.15);
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.editor-footer {
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: rgba(10,12,24,0.9);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  gap: 12px;
+  flex-shrink: 0;
+  height: 26px;
+}
+
+.editor-footer .spacer { flex: 1; }
+
+/* ── Toast ───────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(10,12,24,0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: rgba(74,222,128,0.3); color: #4ade80; }
+.toast.error { border-color: rgba(255,107,107,0.3); color: #ff6b6b; }
+.toast.info { border-color: rgba(110,231,247,0.3); color: #6ee7f7; }
+
+.hidden { display: none !important; }
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }

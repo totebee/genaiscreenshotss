@@ -1,0 +1,354 @@
+/* GenAIScreenShots — Annotation Editor Styles */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d1020;
+  --surface: rgba(255,255,255,0.05);
+  --surface-hover: rgba(255,255,255,0.09);
+  --border: rgba(255,255,255,0.10);
+  --border-strong: rgba(255,255,255,0.18);
+  --accent: #63cab7;
+  --accent-dim: rgba(99,202,183,0.15);
+  --text: rgba(255,255,255,0.9);
+  --text-muted: rgba(255,255,255,0.45);
+  --pro: #f0b429;
+  --radius: 8px;
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--text);
+  user-select: none;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(99,202,183,0.08) 0%, transparent 50%),
+    linear-gradient(170deg, #0c1122 0%, #080d18 100%);
+  z-index: -1;
+}
+
+#annotator {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────────── */
+.ann-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-wrap: wrap;
+  min-height: 52px;
+}
+.ann-header::-webkit-scrollbar { display: none; }
+
+.ann-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.ann-logo-icon { font-size: 18px; }
+.ann-title { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+.ann-title strong { color: var(--accent); }
+
+.ann-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tool-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.tool-btn {
+  width: 30px;
+  height: 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.12s;
+  flex-shrink: 0;
+}
+.tool-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.tool-btn.active {
+  background: var(--accent-dim);
+  border-color: rgba(99,202,183,0.4);
+  color: var(--accent);
+  box-shadow: 0 0 8px rgba(99,202,183,0.2);
+}
+
+/* Color pickers */
+.color-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.color-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.color-input {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.fill-check { cursor: pointer; width: 12px; height: 12px; }
+
+/* Range inputs */
+.range-input {
+  width: 70px;
+  height: 4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.size-val {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 24px;
+  text-align: right;
+}
+
+/* Font controls */
+.ann-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+  height: 28px;
+}
+.size-input {
+  width: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  outline: none;
+  height: 28px;
+  text-align: center;
+}
+.ann-input:focus, .ann-select:focus { border-color: rgba(99,202,183,0.4); }
+
+option { background: #0f1520; }
+
+/* Export buttons */
+.ann-export-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(99,202,183,0.3);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  height: 28px;
+}
+.ann-export-btn:hover {
+  background: rgba(99,202,183,0.25);
+  transform: translateY(-1px);
+}
+.ann-export-btn.pdf {
+  background: rgba(248,113,113,0.15);
+  border-color: rgba(248,113,113,0.3);
+  color: #f87171;
+}
+.ann-export-btn.pdf:hover { background: rgba(248,113,113,0.25); }
+.ann-export-btn.copy {
+  background: rgba(240,180,41,0.12);
+  border-color: rgba(240,180,41,0.3);
+  color: var(--pro);
+}
+.ann-export-btn.load {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+.ann-export-btn.load:hover { color: var(--text); }
+
+/* ─── Workspace ───────────────────────────────────────────────────────────── */
+.ann-workspace {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #080c16;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.ann-canvas-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 16px 60px rgba(0,0,0,0.6);
+  border-radius: 2px;
+  overflow: hidden;
+  transform-origin: center center;
+  transition: transform 0.1s ease;
+}
+
+/* ─── Empty state ─────────────────────────────────────────────────────────── */
+.ann-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.ann-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 32px;
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed rgba(255,255,255,0.12);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  max-width: 300px;
+}
+
+.ann-empty p { font-size: 14px; color: var(--text-muted); }
+.ann-empty p.small { font-size: 11px; }
+
+.ann-big-btn {
+  background: var(--accent-dim);
+  border: 1px solid rgba(99,202,183,0.35);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 4px;
+}
+.ann-big-btn:hover { background: rgba(99,202,183,0.25); transform: translateY(-1px); }
+
+.drop-hint { font-size: 11px; color: rgba(255,255,255,0.2); margin-top: 4px; }
+
+/* ─── Status bar ──────────────────────────────────────────────────────────── */
+.ann-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 5px 14px;
+  border-top: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.zoom-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: all 0.12s;
+}
+.zoom-btn:hover { background: var(--surface-hover); color: var(--text); }
+#zoomVal { font-size: 11px; min-width: 36px; text-align: center; }
+
+/* ─── Toast ───────────────────────────────────────────────────────────────── */
+.ann-toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 28, 50, 0.95);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 13px;
+  padding: 9px 20px;
+  border-radius: 24px;
+  z-index: 1000;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  animation: annToastIn 0.2s ease;
+}
+@keyframes annToastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ─── Drag drop highlight ─────────────────────────────────────────────────── */
+.ann-workspace.dragover {
+  border: 2px dashed rgba(99,202,183,0.5);
+  background: rgba(99,202,183,0.03);
+}

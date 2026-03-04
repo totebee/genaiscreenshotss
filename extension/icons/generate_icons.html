@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Run this file in a browser to generate icons, then save each canvas as PNG -->
+<html>
+<head><title>GenAIScreenShots Icon Generator</title></head>
+<body>
+<h3>Click each button to download the icon at that size</h3>
+<div id="container"></div>
+<script>
+// GenAIScreenShots Icon — Camera with gradient
+function drawIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const s = size / 24; // Scale factor
+
+  // Background
+  const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+  bgGrad.addColorStop(0, '#0c1428');
+  bgGrad.addColorStop(1, '#1a0a2e');
+  ctx.fillStyle = bgGrad;
+  roundRect(ctx, 0, 0, size, size, size * 0.2);
+  ctx.fill();
+
+  // Gradient for stroke
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#6ee7f7');
+  grad.addColorStop(1, '#a78bfa');
+
+  ctx.strokeStyle = grad;
+  ctx.fillStyle = grad;
+  ctx.lineWidth = s * 1.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Camera body
+  ctx.beginPath();
+  roundRect(ctx, 3*s, 7*s, 18*s, 10*s, s);
+  ctx.stroke();
+
+  // Lens circle
+  ctx.beginPath();
+  ctx.arc(12*s, 12*s, 4*s, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Inner lens dot
+  ctx.beginPath();
+  ctx.arc(12*s, 12*s, 1.5*s, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Viewfinder notch
+  ctx.beginPath();
+  ctx.moveTo(9*s, 7*s);
+  ctx.lineTo(8*s, 4*s);
+  ctx.lineTo(16*s, 4*s);
+  ctx.lineTo(15*s, 7*s);
+  ctx.stroke();
+
+  // Flash dot
+  ctx.beginPath();
+  ctx.arc(18*s, 9*s, 1*s, 0, Math.PI * 2);
+  ctx.fill();
+
+  return canvas;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+const sizes = [16, 32, 48, 128];
+const container = document.getElementById('container');
+
+sizes.forEach(size => {
+  const canvas = drawIcon(size);
+  canvas.style.margin = '8px';
+  canvas.style.border = '1px solid #333';
+  
+  const btn = document.createElement('button');
+  btn.textContent = `Save icon${size}.png`;
+  btn.style.cssText = 'display:block;margin:8px;padding:6px 12px;background:#1a1a2e;color:#6ee7f7;border:1px solid #6ee7f7;border-radius:6px;cursor:pointer;';
+  btn.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = `icon${size}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+  
+  container.appendChild(canvas);
+  container.appendChild(btn);
+});
+</script>
+</body>
+</html>

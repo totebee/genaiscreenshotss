@@ -1,0 +1,115 @@
+{
+  "manifest_version": 3,
+  "name": "GenAIScreenShots",
+  "version": "1.0.0",
+  "description": "Full-page screenshots, region capture, tab/desktop video recording, annotation, scheduling & export. The all-in-one AI-powered screen capture suite.",
+  "author": "GenAIScreenShots",
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "32":  "icons/icon32.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "32":  "icons/icon32.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "GenAIScreenShots"
+  },
+
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "tabCapture",
+    "desktopCapture",
+    "offscreen",
+    "storage",
+    "alarms",
+    "downloads",
+    "notifications",
+    "scripting",
+    "contextMenus"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "offscreen/offscreen.html",
+        "editor/editor.html",
+        "scheduler/scheduler.html",
+        "options/options.html",
+        "payment/payment.html",
+        "libs/fabric.min.js",
+        "libs/jspdf.umd.min.js",
+        "libs/ExtPay.js",
+        "icons/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "commands": {
+    "capture-fullpage": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Capture full page screenshot"
+    },
+    "capture-visible": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+V",
+        "mac": "Command+Shift+V"
+      },
+      "description": "Capture visible area"
+    },
+    "capture-region": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+R",
+        "mac": "Command+Shift+R"
+      },
+      "description": "Capture region selection"
+    },
+    "start-recording": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+      },
+      "description": "Start/stop tab recording"
+    }
+  },
+
+  "options_page": "options/options.html",
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+
+  "externally_connectable": {
+    "matches": ["https://extensionpay.com/*"]
+  }
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenAIScreenShots</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- ─── App Shell ───────────────────────────────────────────────────────── -->
+  <div id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="20" height="16" rx="3" fill="url(#logoGrad)" opacity="0.9"/>
+            <circle cx="12" cy="12" r="4" fill="white" opacity="0.9"/>
+            <circle cx="12" cy="12" r="2.2" fill="url(#logoGrad)"/>
+            <rect x="17" y="6" width="3" height="2" rx="0.5" fill="white" opacity="0.7"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                <stop offset="0%" stop-color="#63cab7"/>
+                <stop offset="100%" stop-color="#3a8d7e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">GenAI<strong>ScreenShots</strong></span>
+          <span class="logo-version" id="versionBadge">v1.0</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="settingsBtn" title="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <button class="icon-btn premium-indicator" id="premiumBtn" title="Premium Status">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Premium Banner (shown if not premium) -->
+    <div class="premium-banner" id="premiumBanner" style="display:none">
+      <div class="premium-banner-inner">
+        <span class="premium-icon">⭐</span>
+        <div class="premium-text">
+          <strong>Unlock All Features</strong>
+          <span>Full-page capture, recording, PDF export & more</span>
+        </div>
+        <button class="upgrade-btn" id="upgradeBannerBtn">$5/mo</button>
+      </div>
+    </div>
+
+    <!-- Active page info -->
+    <div class="page-info" id="pageInfo">
+      <div class="page-favicon" id="pageFavicon"></div>
+      <div class="page-title-wrap">
+        <span class="page-title" id="pageTitle">Loading...</span>
+        <span class="page-url" id="pageUrl">—</span>
+      </div>
+    </div>
+
+    <!-- ─── Main Tabs ──────────────────────────────────────────────────────── -->
+    <div class="tabs">
+      <button class="tab active" data-tab="capture">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        Capture
+      </button>
+      <button class="tab" data-tab="record">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" fill="currentColor"/>
+        </svg>
+        Record
+      </button>
+      <button class="tab" data-tab="schedule">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Schedule
+      </button>
+      <button class="tab" data-tab="history">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/>
+        </svg>
+        History
+      </button>
+    </div>
+
+    <!-- ─── Tab: Capture ──────────────────────────────────────────────────── -->
+    <div class="tab-content active" id="tab-capture">
+
+      <!-- Screenshot Section -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Screenshot</span>
+          <div class="format-badges">
+            <span class="badge active" data-format="png">PNG</span>
+            <span class="badge" data-format="jpg">JPG</span>
+            <span class="badge" data-format="webp">WEBP</span>
+          </div>
+        </div>
+
+        <div class="capture-grid">
+          <button class="capture-card" id="captureVisibleBtn">
+            <div class="capture-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8"/><path d="M12 17v4"/>
+              </svg>
+            </div>
+            <span class="capture-label">Visible Area</span>
+            <span class="capture-hint">Current viewport</span>
+            <span class="free-tag">FREE</span>
+          </button>
+
+          <button class="capture-card premium-feature" id="captureFullPageBtn" data-premium="true">
+            <div class="capture-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="2"/>
+                <path d="M8 6h8"/><path d="M8 10h8"/><path d="M8 14h8"/><path d="M8 18h5"/>
+                <path d="M2 9h20M2 15h20"/>
+              </svg>
+            </div>
+            <span class="capture-label">Full Page</span>
+            <span class="capture-hint">Stitched capture</span>
+            <span class="pro-tag">PRO</span>
+          </button>
+
+          <button class="capture-card premium-feature" id="captureRegionBtn" data-premium="true">
+            <div class="capture-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M5 3H3v2M21 3h-2v2M3 19h2v2M19 21h2v-2"/>
+                <rect x="7" y="7" width="10" height="10" rx="1" stroke-dasharray="3 2"/>
+              </svg>
+            </div>
+            <span class="capture-label">Region Select</span>
+            <span class="capture-hint">Drag to select</span>
+            <span class="pro-tag">PRO</span>
+          </button>
+
+          <button class="capture-card" id="captureScrollingBtn">
+            <div class="capture-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2v20M2 12l10-10 10 10"/>
+              </svg>
+            </div>
+            <span class="capture-label">Scrolling</span>
+            <span class="capture-hint">Auto-scroll page</span>
+            <span class="free-tag">FREE</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Options -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Options</span>
+        </div>
+        <div class="options-row">
+          <label class="toggle-option">
+            <span>Auto-download</span>
+            <input type="checkbox" id="autoDownloadOpt" checked>
+            <div class="toggle"></div>
+          </label>
+          <label class="toggle-option">
+            <span>Show notification</span>
+            <input type="checkbox" id="showNotifOpt" checked>
+            <div class="toggle"></div>
+          </label>
+        </div>
+        <div class="options-row">
+          <label class="toggle-option" title="Requires premium">
+            <span>Open annotator</span>
+            <input type="checkbox" id="openAnnotatorOpt">
+            <div class="toggle"></div>
+          </label>
+          <label class="toggle-option">
+            <span>Capture delay</span>
+            <select id="captureDelay" class="mini-select">
+              <option value="0">None</option>
+              <option value="2">2s</option>
+              <option value="5">5s</option>
+              <option value="10">10s</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Filename Template -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Filename Template</span>
+        </div>
+        <div class="filename-row">
+          <input type="text" id="filenameTemplate" class="text-input" value="GenAI_{date}_{time}" placeholder="GenAI_{date}_{time}">
+          <button class="small-btn" id="saveFilenameBtn">Save</button>
+        </div>
+        <div class="hint-text">Variables: {date} {time} {timestamp} {url_title}</div>
+      </div>
+
+      <!-- Keyboard shortcuts reminder -->
+      <div class="shortcuts-row">
+        <div class="shortcut"><kbd>Ctrl+Shift+S</kbd> Full page</div>
+        <div class="shortcut"><kbd>Ctrl+Shift+V</kbd> Visible</div>
+        <div class="shortcut"><kbd>Ctrl+Shift+R</kbd> Region</div>
+      </div>
+    </div>
+
+    <!-- ─── Tab: Record ────────────────────────────────────────────────────── -->
+    <div class="tab-content" id="tab-record">
+
+      <!-- Recording status -->
+      <div class="recording-status" id="recordingStatus" style="display:none">
+        <div class="rec-dot"></div>
+        <span class="rec-text">Recording</span>
+        <span class="rec-timer" id="recTimer">00:00</span>
+        <div class="rec-actions">
+          <button class="rec-ctrl-btn" id="pauseResumeBtn" title="Pause">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+          <button class="rec-ctrl-btn stop" id="stopRecBtn" title="Stop">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="16" height="16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Record Source</span>
+        </div>
+        <div class="source-selector">
+          <button class="source-btn active" id="srcTab" data-src="tab">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+            Tab
+          </button>
+          <button class="source-btn premium-feature" id="srcDesktop" data-src="desktop" data-premium="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="16" rx="2"/>
+              <path d="M2 9h20"/>
+            </svg>
+            Desktop <span class="pro-inline">PRO</span>
+          </button>
+          <button class="source-btn premium-feature" id="srcWindow" data-src="window" data-premium="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="2" width="16" height="20" rx="2"/>
+              <path d="M4 7h16"/>
+            </svg>
+            Window <span class="pro-inline">PRO</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Audio Sources</span>
+        </div>
+        <div class="options-row">
+          <label class="toggle-option">
+            <span>Tab audio</span>
+            <input type="checkbox" id="tabAudioOpt" checked>
+            <div class="toggle"></div>
+          </label>
+          <label class="toggle-option">
+            <span>Microphone</span>
+            <input type="checkbox" id="micAudioOpt">
+            <div class="toggle"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Quality</span>
+        </div>
+        <div class="quality-selector">
+          <button class="quality-btn" data-quality="low">360p</button>
+          <button class="quality-btn" data-quality="medium">720p</button>
+          <button class="quality-btn active" data-quality="high">1080p</button>
+        </div>
+        <div class="options-row" style="margin-top:8px">
+          <label class="toggle-option">
+            <span>FPS</span>
+            <select id="fpsSelect" class="mini-select">
+              <option value="24">24 fps</option>
+              <option value="30" selected>30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </label>
+          <label class="toggle-option">
+            <span>Format</span>
+            <select id="recFormatSelect" class="mini-select">
+              <option value="webm">WebM</option>
+              <option value="mp4">MP4*</option>
+            </select>
+          </label>
+        </div>
+        <div class="hint-text">*MP4 requires conversion after recording</div>
+      </div>
+
+      <button class="big-btn record-btn" id="startRecordBtn">
+        <div class="btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="8"/>
+          </svg>
+        </div>
+        Start Recording
+        <span class="keyboard-hint">Ctrl+Shift+X</span>
+      </button>
+    </div>
+
+    <!-- ─── Tab: Schedule ─────────────────────────────────────────────────── -->
+    <div class="tab-content" id="tab-schedule">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">New Schedule</span>
+          <span class="premium-lock" id="schedulePremiumLock">⭐ PRO</span>
+        </div>
+
+        <div class="schedule-form" id="scheduleForm">
+          <div class="form-group">
+            <label class="form-label">Schedule Type</label>
+            <select id="scheduleType" class="form-select">
+              <option value="once">One-time</option>
+              <option value="interval">Interval (every X min)</option>
+              <option value="daily">Daily at time</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="schedOnce">
+            <label class="form-label">Date & Time</label>
+            <input type="datetime-local" id="schedDatetime" class="form-input">
+          </div>
+
+          <div class="form-group" id="schedInterval" style="display:none">
+            <label class="form-label">Interval (minutes)</label>
+            <input type="number" id="schedIntervalMin" class="form-input" value="30" min="1" max="1440">
+          </div>
+
+          <div class="form-group" id="schedDaily" style="display:none">
+            <label class="form-label">Daily at</label>
+            <input type="time" id="schedTime" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Capture Type</label>
+            <select id="schedCaptureType" class="form-select">
+              <option value="visible">Visible Area</option>
+              <option value="fullpage">Full Page</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">URL (leave empty for active tab)</label>
+            <input type="url" id="schedUrl" class="form-input" placeholder="https://example.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Label</label>
+            <input type="text" id="schedLabel" class="form-input" placeholder="My schedule">
+          </div>
+
+          <button class="big-btn" id="addScheduleBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            Add Schedule
+          </button>
+        </div>
+      </div>
+
+      <!-- Schedules list -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Active Schedules</span>
+          <span class="count-badge" id="schedCount">0</span>
+        </div>
+        <div id="schedulesList" class="list-container">
+          <div class="empty-state">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <p>No schedules yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Tab: History ──────────────────────────────────────────────────── -->
+    <div class="tab-content" id="tab-history">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Recent Captures</span>
+          <button class="link-btn" id="clearHistoryBtn">Clear all</button>
+        </div>
+        <div id="historyList" class="list-container">
+          <div class="empty-state">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <p>No captures yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button class="footer-link" id="openAnnotationBtn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+        Annotate
+      </button>
+      <button class="footer-link" id="openPDFBtn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        PDF
+      </button>
+      <button class="footer-link" id="openOptionsPageBtn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        More
+      </button>
+    </footer>
+
+    <!-- ─── Overlay: Loading ──────────────────────────────────────────────── -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none">
+      <div class="spinner"></div>
+      <span id="loadingText">Capturing...</span>
+    </div>
+
+    <!-- ─── Overlay: Premium Gate ─────────────────────────────────────────── -->
+    <div class="premium-gate" id="premiumGate" style="display:none">
+      <div class="premium-gate-inner">
+        <div class="premium-star">⭐</div>
+        <h3>Premium Feature</h3>
+        <p>Upgrade to GenAIScreenShots Pro for <strong>$5/month</strong> to unlock all features.</p>
+        <ul class="premium-list">
+          <li>✅ Full-page stitched screenshots</li>
+          <li>✅ Region/area select</li>
+          <li>✅ Desktop & window recording</li>
+          <li>✅ PDF export with jsPDF</li>
+          <li>✅ Fabric.js annotation editor</li>
+          <li>✅ Scheduled recurring captures</li>
+          <li>✅ Change monitoring (Visualping-like)</li>
+          <li>✅ Custom filename templates</li>
+          <li>✅ Compression + WebP export</li>
+        </ul>
+        <button class="big-btn premium" id="upgradeGateBtn">Upgrade for $5/month</button>
+        <button class="link-btn" id="closeGateBtn">Maybe later</button>
+      </div>
+    </div>
+
+  </div><!-- #app -->
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

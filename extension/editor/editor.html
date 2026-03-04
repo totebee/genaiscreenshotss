@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GenAIScreenShots — Annotation Editor</title>
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <!-- ── Header ──────────────────────────────────────────── -->
+  <header class="editor-header">
+    <div class="editor-logo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M3 7c0-1.1.9-2 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" stroke="url(#eg1)" stroke-width="1.5"/>
+        <defs><linearGradient id="eg1" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#6ee7f7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      </svg>
+      <span>Annotation Editor</span>
+    </div>
+    
+    <div class="editor-tools">
+      <!-- Draw Tools -->
+      <div class="tool-group">
+        <button class="tool-btn active" id="toolSelect" title="Select (V)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-7 1-4 7L5 3z"/></svg>
+        </button>
+        <button class="tool-btn" id="toolPen" title="Freehand Draw (P)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        </button>
+        <button class="tool-btn" id="toolLine" title="Line (L)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/></svg>
+        </button>
+        <button class="tool-btn" id="toolArrow" title="Arrow (A)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="tool-btn" id="toolRect" title="Rectangle (R)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        </button>
+        <button class="tool-btn" id="toolCircle" title="Ellipse (E)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+        </button>
+        <button class="tool-btn" id="toolText" title="Text (T)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        </button>
+        <button class="tool-btn" id="toolHighlight" title="Highlight (H)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="18" height="8" rx="1" opacity="0.5"/></svg>
+        </button>
+        <button class="tool-btn" id="toolBlur" title="Blur / Redact (B)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke-dasharray="2 2"/></svg>
+        </button>
+        <button class="tool-btn" id="toolStamp" title="Stamp Emoji (S)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        </button>
+        <button class="tool-btn" id="toolCrop" title="Crop (C)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v14h14M2 6h14v14"/></svg>
+        </button>
+      </div>
+
+      <div class="tool-separator"></div>
+
+      <!-- Style Controls -->
+      <div class="tool-group">
+        <div class="color-picker-wrap" title="Stroke Color">
+          <div class="color-preview" id="strokeColorPreview"></div>
+          <input type="color" id="strokeColor" value="#ff3b5c" />
+        </div>
+        <div class="color-picker-wrap" title="Fill Color">
+          <div class="color-fill-preview" id="fillColorPreview"></div>
+          <input type="color" id="fillColor" value="#ff3b5c" />
+          <label class="fill-toggle" title="Toggle fill">
+            <input type="checkbox" id="fillEnabled" />
+            <span>Fill</span>
+          </label>
+        </div>
+        <select id="strokeWidth" class="tool-select" title="Stroke width">
+          <option value="1">1px</option>
+          <option value="2">2px</option>
+          <option value="3" selected>3px</option>
+          <option value="4">4px</option>
+          <option value="6">6px</option>
+          <option value="8">8px</option>
+          <option value="12">12px</option>
+        </select>
+        <select id="fontSize" class="tool-select" title="Font size">
+          <option value="12">12pt</option>
+          <option value="16">16pt</option>
+          <option value="20" selected>20pt</option>
+          <option value="24">24pt</option>
+          <option value="32">32pt</option>
+          <option value="48">48pt</option>
+        </select>
+        <select id="fontFamily" class="tool-select" title="Font">
+          <option value="Arial">Arial</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Courier New">Courier</option>
+          <option value="Impact">Impact</option>
+        </select>
+      </div>
+
+      <div class="tool-separator"></div>
+
+      <!-- Undo/Redo + History -->
+      <div class="tool-group">
+        <button class="tool-btn" id="undoBtn" title="Undo (Ctrl+Z)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button class="tool-btn" id="redoBtn" title="Redo (Ctrl+Y)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+        </button>
+        <button class="tool-btn" id="deleteBtn" title="Delete Selected (Del)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        </button>
+        <button class="tool-btn" id="clearBtn" title="Clear All">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        </button>
+      </div>
+
+      <div class="tool-separator"></div>
+
+      <!-- Zoom -->
+      <div class="tool-group">
+        <button class="tool-btn" id="zoomIn" title="Zoom In (+)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+        <span id="zoomLevel" class="zoom-display">100%</span>
+        <button class="tool-btn" id="zoomOut" title="Zoom Out (-)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+        <button class="tool-btn" id="zoomFit" title="Fit to screen">⊡</button>
+      </div>
+    </div>
+
+    <!-- Save Actions -->
+    <div class="editor-actions">
+      <button class="ed-btn secondary" id="copyImageBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy
+      </button>
+      <button class="ed-btn secondary" id="exportPdfBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        PDF
+      </button>
+      <div class="save-dropdown">
+        <button class="ed-btn primary" id="saveBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Save PNG
+        </button>
+        <button class="ed-btn dropdown-toggle" id="saveDropdownBtn">▾</button>
+        <div class="dropdown-menu hidden" id="saveDropdown">
+          <button data-fmt="png">Save as PNG</button>
+          <button data-fmt="jpg">Save as JPG</button>
+          <button data-fmt="webp">Save as WebP</button>
+          <button data-fmt="pdf">Export as PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Canvas Area ─────────────────────────────────────── -->
+  <main class="editor-main">
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="editorCanvas"></canvas>
+    </div>
+
+    <!-- Stamp Picker (hidden by default) -->
+    <div class="stamp-picker hidden" id="stampPicker">
+      <div class="stamp-grid">
+        <span data-stamp="⭐">⭐</span><span data-stamp="✅">✅</span>
+        <span data-stamp="❌">❌</span><span data-stamp="⚠️">⚠️</span>
+        <span data-stamp="🔴">🔴</span><span data-stamp="🟢">🟢</span>
+        <span data-stamp="💡">💡</span><span data-stamp="🔥">🔥</span>
+        <span data-stamp="📌">📌</span><span data-stamp="🎯">🎯</span>
+        <span data-stamp="👆">👆</span><span data-stamp="✍️">✍️</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Status Bar ──────────────────────────────────────── -->
+  <footer class="editor-footer">
+    <span id="editorStatus">Ready</span>
+    <span class="spacer"></span>
+    <span id="canvasSize">—</span>
+    <span id="mouseCoords">0, 0</span>
+  </footer>
+
+  <div class="toast" id="editorToast"></div>
+
+  <!-- Fabric.js (loaded from libs) -->
+  <script src="../libs/fabric.min.js"></script>
+  <!-- jsPDF (loaded from libs) -->
+  <script src="../libs/jspdf.umd.min.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
